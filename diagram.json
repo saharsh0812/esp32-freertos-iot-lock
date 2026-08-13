@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "Saharsh Gupta",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -38.4,
+      "left": -43.16,
+      "attrs": { "builder": "esp-idf" }
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -98, "left": 380, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -42,
+      "left": 109.4,
+      "attrs": { "color": "green" }
+    },
+    { "type": "wokwi-led", "id": "led3", "top": -42, "left": 215, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 13.55,
+      "left": 134.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 3.95,
+      "left": 259.2,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -247.2,
+      "left": 232.2,
+      "attrs": { "volume": "1.0" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -168.85,
+      "left": 316.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd2",
+      "top": -435.2,
+      "left": 149.6,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "keypad1:R1", "esp:12", "green", [ "v38.4", "h-604.8", "v-9.6" ] ],
+    [ "keypad1:R2", "esp:14", "green", [ "v57.6", "h-624.4", "v-192" ] ],
+    [ "keypad1:R3", "esp:27", "green", [ "v67.2", "h-643.5", "v-211.2" ] ],
+    [ "keypad1:R4", "esp:26", "green", [ "v76.8", "h-365", "v0", "h-297.6", "v-230.4" ] ],
+    [ "keypad1:C1", "esp:25", "green", [ "v86.4", "h-681.7", "v-134.4" ] ],
+    [ "keypad1:C2", "esp:33", "green", [ "v96", "h-700.8", "v-268.8" ] ],
+    [ "keypad1:C3", "esp:32", "green", [ "v105.6", "h-720.15", "v-288" ] ],
+    [ "led2:C", "esp:GND.2", "green", [ "v0" ] ],
+    [ "led3:C", "esp:GND.3", "green", [ "v0" ] ],
+    [ "led2:A", "r3:1", "green", [ "v0" ] ],
+    [ "r3:2", "esp:2", "green", [ "v0" ] ],
+    [ "led3:A", "r4:1", "green", [ "v0" ] ],
+    [ "r4:2", "esp:15", "green", [ "v0" ] ],
+    [ "keypad1:C4", "esp:23", "green", [ "v105.6", "h134.1", "v-489.6", "h-614.4", "v153.6" ] ],
+    [ "bz1:2", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "esp:4", "green", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.1", "green", [ "v0", "h-326.4", "v278.4" ] ],
+    [ "lcd2:SDA", "esp:21", "green", [ "h-9.6", "v403.4" ] ],
+    [ "lcd2:SCL", "esp:22", "green", [ "h-86.4", "v307.5" ] ],
+    [ "lcd2:VCC", "esp:3V3", "red", [ "h-240", "v374.5" ] ],
+    [ "lcd2:GND", "esp:GND.2", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
